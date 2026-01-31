@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sản phẩm</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Dashboard Sản phẩm</h1>
+        
+        <!-- Search Bar -->
+        <div class="search-section">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Tìm kiếm theo tên sản phẩm..."
+            >
+        </div>
+
+        <!-- Items Per Page Selection -->
+        <div class="controls-section">
+            <label for="itemsPerPage">Hiển thị:</label>
+            <select id="itemsPerPage" class="items-select">
+                <option value="5">5 sản phẩm/trang</option>
+                <option value="10">10 sản phẩm/trang</option>
+                <option value="20">20 sản phẩm/trang</option>
+            </select>
+        </div>
+
+        <!-- Products Table -->
+        <div class="table-wrapper">
+            <table id="productsTable" class="products-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hình ảnh</th>
+                        <th>Tên sản phẩm <button class="sort-btn" data-sort="title">⬍</button></th>
+                        <th>Giá <button class="sort-btn" data-sort="price">⬍</button></th>
+                        <th>Danh mục</th>
+                        <th class="description-header">Mô tả (Hover để xem)</th>
+                    </tr>
+                </thead>
+                <tbody id="productsBody">
+                    <tr class="loading">
+                        <td colspan="6">Đang tải dữ liệu...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-section">
+            <button id="prevBtn" class="pagination-btn">← Trước</button>
+            <span id="pageInfo" class="page-info">Trang 1</span>
+            <button id="nextBtn" class="pagination-btn">Sau →</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
